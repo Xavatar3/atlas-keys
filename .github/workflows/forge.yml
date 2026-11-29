@@ -48,6 +48,7 @@ jobs:
   Forge:
     runs-on: ubuntu-latest
     env:
+      VERSION: "CI/CD"
       APP_NAME: "${{ inputs.app_name || github.event.repository.name }}"
       BUILD_TYPE: "${{ inputs.build_type || 'debug' }}"
       BUILD_TYPES: "debug release"
@@ -57,7 +58,8 @@ jobs:
       - name: Validate Build Type
         if: github.event_name == 'workflow_call'
         run: |
-          if [[ " ${BUILD_TYPES,,} " == *" ${BUILD_TYPE,,} "* ]]; then
+          BUILD_TYPE="${BUILD_TYPE,,}"
+          if [[ " ${BUILD_TYPES,,} " == *" BUILD_TYPE "* ]]; then
             echo "Build Type: $BUILD_TYPE"
           else
             echo "Invalid Build Type: $BUILD_TYPE"
@@ -93,7 +95,7 @@ jobs:
           
           if $BOOTSTRAP_KEYSTORE; then
             keytool -genkeypair -v \
-              -keystore .android/debug.keystore \
+              -keystore ~/ .android/debug.keystore \
               -storepass android \
               -alias androiddebugkey \
               -keypass android \
@@ -133,94 +135,89 @@ jobs:
             
             echo "Debug keystore restored."
           fi
-          
+        
       - name: Lint Check 🧪
         run: |
           chmod +x gradlew
-          
-          if [[ "${BUILD_TYPE:-debug}" == "release" ]]; then
-            ./gradlew lintRelease
-          else
-            ./gradlew lintDebug
-          fi
-          
+          ./gradlew "lint${BUILD_TYPE^}"
+        
       - name: Build APK
         run: |
-          if [[ "${BUILD_TYPE:-debug}" == "release" ]]; then
-            ./gradlew assembleRelease --stacktrace
-          else
-            ./gradlew assembleDebug --stacktrace
+          ./gradlew "assemble${BUILD_TYPE^}"
+        #--stacktrace --warning-mode all --console=plain
+        
+      - name: Rename APK
+        run: |
+          set -euo pipefail
+          OUT_DIR="app/build/outputs/apk/${BUILD_TYPE}"
+          
+          APK=$(find "$OUT_DIR" -maxdepth 1 -type f -name '*.apk' -print -quit)
+          if [[ -z "$APK" ]]; then
+            echo "::error::No APK found in $OUT_DIR"
+            exit 1
           fi
           
-        
-        
-        
-#      - name: Run Unit Tests
-#        run: ./gradlew testDebugUnitTest
-        
-      - name: Save Debug Keystore (Optional)
-        uses: actions/upload-artifact@v7
-        with:
-          name: debug-keystore
-          path: ~/.android/debug.keystore
-          if-no-files-found: warn
-
-
-      - name: Get app version
-        id: get_version
-        run: |
-            APK=$(find app/build/outputs/apk/debug -type f -name "*.apk" | head -n 1)
-            AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
-            VERSION_NAME=$("$AAPT2" dump badging "$APK" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
-            echo "version_name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
-
-      - name: Rename Debug APK 📦
-        run: |
-          VERSION=${{ steps.get_version.outputs.version_name }}
-          if [[ "${BUILD_TYPE:-debug}" == "release" ]]; then
-            cd app/build/outputs/apk/release
-            ls
-            APK=$(ls *.apk | head -n 1)
-            mv "$APK" "Atlas-keys-${VERSION}-release.apk"
-            ls
-          else
-            cd app/build/outputs/apk/debug
-            ls
-            APK=$(ls *.apk | head -n 1)
-            mv "$APK" "Atlas-keys-${VERSION}-debug.apk"
-            ls
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [[ -z "$SDK" ]]; then
+            echo "::error::ANDROID_HOME / ANDROID_SDK_ROOT not set"
+            exit 1
           fi
-
-      - name: Prepare Artifact 📦
+          
+          AAPT2=$(find "$SDK/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
+          if [[ -z "$AAPT2" ]]; then
+            echo "::error::aapt2 not found under $SDK/build-tools"
+            exit 1
+          fi
+          
+          VERSION=$("$AAPT2" dump badging "$APK" 2>/dev/null \
+            | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1)
+          if [[ -z "$VERSION" ]]; then
+            echo "::error::Could not extract versionName from $APK"
+            exit 1
+          fi
+          
+          DEST="$OUT_DIR/Atlas-keys-${VERSION}-${BUILD_TYPE}.apk"
+          echo "Using APK: $APK (version $VERSION, build type $BUILD_TYPE)"
+          ls -la "$OUT_DIR"
+          echo "Renaming $APK -> $DEST"
+          mv -- "$APK" "$DEST"
+          
+          echo "--- Result ---"
+          ls -la "$OUT_DIR"
+          
+      - name: Prepare Artifact
         run: |
+          ls -la "app/build/outputs/apk/${BUILD_TYPE}/"
           mkdir -p artifact/apks
-          if [[ "${BUILD_TYPE:-debug}" == "release" ]]; then
-            cp -r app/build/outputs/apk/release/Atlas-keys-*-release.apk artifact/apks/
-          else
-            cp -r app/build/outputs/apk/debug/Atlas-keys-*-debug.apk artifact/apks/
-          fi
+          cp -r app/build/outputs/apk/"${BUILD_TYPE}"/Atlas-keys-*-"${BUILD_TYPE}".apk artifact/apks/
           
           mkdir -p artifact/reports
           cp -r app/build/reports/. artifact/reports/ 2>/dev/null || true
           cp -r build/reports/. artifact/reports/ 2>/dev/null || true
-
+          
+          if [[ "${BOOTSTRAP_KEYSTORE}" == "true" ]]; then
+            mkdir -p artifact/keystore
+            cp -r ~/.android/debug.keystore artifact/keystore
+          fi
+        
       - name: Upload Artifact 📤
         uses: actions/upload-artifact@v7
         with:
-          name: AtlasKeys-${{ steps.get_version.outputs.version_name }}
+          name: AtlasKeys-${VERSION}
           path: artifact/**
           if-no-files-found: error
-
-
-
+        
+#      - name: Run Unit Tests
+#        run: ./gradlew testDebugUnitTest
+        
 # Add pro, beta, alpha, prod, debug etc
 # Have alog of outputs from shell.
 
 # yamllint (configurable)
-#yamllint .github/workflows/
+# yamllint .github/workflows/
 
 # actionlint (GitHub Actions-specific)
-#actionlint
+# actionlint
 
 #- name: Lint workflows
 #  uses: reviewdog/action-actionlint@v1
