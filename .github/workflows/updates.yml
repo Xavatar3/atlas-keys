@@ -13,6 +13,8 @@ jobs:
         pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
         
       - name: Update Gradle Wrapper
         # TODO(security): Pin this action to a full 40-char commit SHA instead of a mutable tag.

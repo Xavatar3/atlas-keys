@@ -48,7 +48,6 @@ jobs:
   Forge:
     runs-on: ubuntu-latest
     env:
-      VERSION: "CI/CD"
       APP_NAME: "${{ inputs.app_name || github.event.repository.name }}"
       BUILD_TYPE: "${{ inputs.build_type || 'debug' }}"
       BUILD_TYPES: "debug release"
@@ -59,7 +58,7 @@ jobs:
         if: github.event_name == 'workflow_call'
         run: |
           BUILD_TYPE="${BUILD_TYPE,,}"
-          if [[ " ${BUILD_TYPES,,} " == *" BUILD_TYPE "* ]]; then
+          if [[ " ${BUILD_TYPES,,} " == *" ${BUILD_TYPE} "* ]]; then
             echo "Build Type: $BUILD_TYPE"
           else
             echo "Invalid Build Type: $BUILD_TYPE"
@@ -86,55 +85,9 @@ jobs:
           validate-wrappers: true
         
       - name: Restore Debug Keystore  # Handle Release Keystore later
-        shell: bash
         env:
           KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
-        run: |
-          set -euo pipefail
-          mkdir -p ~/.android
-          
-          if $BOOTSTRAP_KEYSTORE; then
-            keytool -genkeypair -v \
-              -keystore ~/ .android/debug.keystore \
-              -storepass android \
-              -alias androiddebugkey \
-              -keypass android \
-              -keyalg RSA \
-              -keysize 2048 \
-              -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-            
-            $KEYSTORE_B64=base64 -w 0 .android/debug.keystore
-            echo "Debug keystore generated."
-          fi
-        
-          if [[ "$KEYSTORE_B64" =~ ^[[:space:]]*$ ]]; then
-            echo "Keystore secret is empty"
-            echo "Generating temporary debug key"
-            echo "Run this workflow manually with 'bootstrap_keystore=true' to get one."
-          elif ! printf '%s' "$KEYSTORE_B64" | base64 --decode > ~/.android/debug.keystore; then
-            echo "Invalid Base64 Keystore Secret"
-            echo "Generating temporary debug key"
-            echo "Run this workflow manually with 'bootstrap_keystore=true' to get a new one."
-            rm -f ~/.android/debug.keystore
-          else
-            chmod 600 ~/.android/debug.keystore
-            
-            if ! keytool -list -v \
-              -keystore ~/.android/debug.keystore \
-              -alias androiddebugkey \
-              -storepass android \
-              > /dev/null 2>&1
-            then
-              echo "Invalid Android debug keystore"
-              rm -f ~/.android/debug.keystore
-              exit 1
-            else
-              echo "Debug keystore validated"
-            fi
-            
-            echo "Debug keystore restored."
-          fi
+        run: bash .github/workflows/scripts/restore-debug-keystore.sh
         
       - name: Lint Check 🧪
         run: |
@@ -147,44 +100,8 @@ jobs:
         #--stacktrace --warning-mode all --console=plain
         
       - name: Rename APK
-        run: |
-          set -euo pipefail
-          OUT_DIR="app/build/outputs/apk/${BUILD_TYPE}"
-          
-          APK=$(find "$OUT_DIR" -maxdepth 1 -type f -name '*.apk' -print -quit)
-          if [[ -z "$APK" ]]; then
-            echo "::error::No APK found in $OUT_DIR"
-            exit 1
-          fi
-          
-          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
-          if [[ -z "$SDK" ]]; then
-            echo "::error::ANDROID_HOME / ANDROID_SDK_ROOT not set"
-            exit 1
-          fi
-          
-          AAPT2=$(find "$SDK/build-tools" -name aapt2 -type f | sort -V | tail -n 1)
-          if [[ -z "$AAPT2" ]]; then
-            echo "::error::aapt2 not found under $SDK/build-tools"
-            exit 1
-          fi
-          
-          VERSION=$("$AAPT2" dump badging "$APK" 2>/dev/null \
-            | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1)
-          if [[ -z "$VERSION" ]]; then
-            echo "::error::Could not extract versionName from $APK"
-            exit 1
-          fi
-          
-          DEST="$OUT_DIR/Atlas-keys-${VERSION}-${BUILD_TYPE}.apk"
-          echo "Using APK: $APK (version $VERSION, build type $BUILD_TYPE)"
-          ls -la "$OUT_DIR"
-          echo "Renaming $APK -> $DEST"
-          mv -- "$APK" "$DEST"
-          
-          echo "--- Result ---"
-          ls -la "$OUT_DIR"
-          
+        run: bash .github/workflows/scripts/rename-apk.sh
+        
       - name: Prepare Artifact
         run: |
           ls -la "app/build/outputs/apk/${BUILD_TYPE}/"
@@ -199,6 +116,18 @@ jobs:
             mkdir -p artifact/keystore
             cp -r ~/.android/debug.keystore artifact/keystore
           fi
+        
+      - name: Prepare APK
+        env:
+          OUT_DIR: app/build/outputs/apk/${{ env.BUILD_TYPE }}
+        run: bash .github/workflows/scripts/prepare-apk.sh
+        
+      - name: Prepare Reports
+        run: bash .github/workflows/scripts/prepare-reports.sh
+        
+      - name: Prepare Keystore
+        if: ${{ inputs.bootstrap_keystore == true }}
+        run: bash .github/workflows/scripts/prepare-keystore.sh
         
       - name: Upload Artifact 📤
         uses: actions/upload-artifact@v7
