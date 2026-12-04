@@ -13,6 +13,7 @@ androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "ktx" }
 android = { id = "com.android.application", version.ref = "agp" }
 compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 versioning = { id = "io.github.reactivecircus.app-versioning", version.ref = "versioning" }
+serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 
 [bundles]
 compose = []
