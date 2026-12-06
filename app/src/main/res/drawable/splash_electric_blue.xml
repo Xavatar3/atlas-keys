@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="240dp"
+            android:height="240dp"
+            android:viewportWidth="240"
+            android:viewportHeight="240">
+
+            <!-- Master Group for Stage 3 Micro-Recoil Tilt -->
+            <group
+                android:name="master_icon_group"
+                android:pivotX="120"
+                android:pivotY="120">
+
+                <!-- STAGE 1: Squircle Container & Layered Electric Blue Neon Glow -->
+                <group
+                    android:name="container_group"
+                    android:alpha="0"
+                    android:pivotX="120"
+                    android:pivotY="120"
+                    android:scaleX="0.85"
+                    android:scaleY="0.85">
+
+                    <!-- Dark Navy Squircle Base -->
+                    <path
+                        android:fillColor="#0B1324"
+                        android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z" />
+
+                    <!-- Outer Neon Aura (Wide & Soft) -->
+                    <path
+                        android:name="neon_outer_glow"
+                        android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z"
+                        android:strokeAlpha="0.22"
+                        android:strokeColor="#0080FF"
+                        android:strokeWidth="12" />
+
+                    <!-- Mid Neon Glow -->
+                    <path
+                        android:name="neon_mid_glow"
+                        android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z"
+                        android:strokeAlpha="0.55"
+                        android:strokeColor="#00B8FF"
+                        android:strokeWidth="5" />
+
+                    <!-- Core Electric Blue Neon Tube -->
+                    <path
+                        android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z"
+                        android:strokeColor="#00F0FF"
+                        android:strokeWidth="2" />
+                </group>
+
+                <!-- STAGE 1: Outer "A" Frame (Glow + Crisp Core) -->
+                <group android:name="frame_a_group">
+                    <path
+                        android:name="frame_a_glow"
+                        android:pathData="M 74,166 L 114,68 Q 120,56 126,68 L 166,166 L 74,166 Z"
+                        android:strokeAlpha="0.4"
+                        android:strokeColor="#0095FF"
+                        android:strokeLineCap="round"
+                        android:strokeLineJoin="round"
+                        android:strokeWidth="18"
+                        android:trimPathEnd="0" />
+
+                    <path
+                        android:name="frame_a_core"
+                        android:pathData="M 74,166 L 114,68 Q 120,56 126,68 L 166,166 L 74,166 Z"
+                        android:strokeColor="#CCF9FF"
+                        android:strokeLineCap="round"
+                        android:strokeLineJoin="round"
+                        android:strokeWidth="10"
+                        android:trimPathEnd="0" />
+                </group>
+
+                <!-- STAGE 2: 7 Keyboard Keys (Staggered Pop-In + Typing Ripple) -->
+                <!-- Top Row (3 Keys) -->
+                <group android:name="key_1" android:pivotX="102" android:pivotY="133" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 96,128 H 108 V 138 H 96 Z" />
+                </group>
+                <group android:name="key_2" android:pivotX="120" android:pivotY="133" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 114,128 H 126 V 138 H 114 Z" />
+                </group>
+                <group android:name="key_3" android:pivotX="138" android:pivotY="133" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 132,128 H 144 V 138 H 132 Z" />
+                </group>
+
+                <!-- Bottom Row (4 Keys) -->
+                <group android:name="key_4" android:pivotX="93" android:pivotY="148" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 87,143 H 99 V 153 H 87 Z" />
+                </group>
+                <group android:name="key_5" android:pivotX="111" android:pivotY="148" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 105,143 H 117 V 153 H 105 Z" />
+                </group>
+                <group android:name="key_6" android:pivotX="129" android:pivotY="148" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 123,143 H 135 V 153 H 123 Z" />
+                </group>
+                <group android:name="key_7" android:pivotX="147" android:pivotY="148" android:scaleX="0" android:scaleY="0">
+                    <path android:fillColor="#00F0FF" android:pathData="M 141,143 H 153 V 153 H 141 Z" />
+                </group>
+
+                <!-- STAGE 3: Dynamic Swoosh Strike -->
+                <group
+                    android:name="swoosh_group"
+                    android:alpha="0"
+                    android:translateX="55">
+                    <!-- Dark Cutout Mask Behind Swoosh -->
+                    <path
+                        android:pathData="M 192,98 L 96,121"
+                        android:strokeColor="#0B1324"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="12" />
+
+                    <!-- Upper Swoosh Core -->
+                    <path
+                        android:name="swoosh_top"
+                        android:pathData="M 192,98 L 96,121"
+                        android:strokeColor="#00F0FF"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="5.5"
+                        android:trimPathEnd="0" />
+
+                    <!-- Lower Swoosh Accent -->
+                    <path
+                        android:name="swoosh_bottom"
+                        android:pathData="M 192,108 L 138,121"
+                        android:strokeColor="#38BDF8"
+                        android:strokeLineCap="round"
+                        android:strokeWidth="3.5"
+                        android:trimPathEnd="0" />
+                </group>
+            </group>
+        </vector>
+    </aapt:attr>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 1 ANIMATIONS: Container Scale/Fade + "A" Draw-In    -->
+    <!-- ========================================================= -->
+    <target android:name="container_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="alpha"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleX"
+                    android:valueFrom="0.85"
+                    android:valueTo="1.0" />
+                <objectAnimator
+                    android:duration="300"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="scaleY"
+                    android:valueFrom="0.85"
+                    android:valueTo="1.0" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="frame_a_glow">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="320"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="frame_a_core">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:duration="320"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 2 ANIMATIONS: Staggered Key Pop-In + Tactile Press  -->
+    <!-- ========================================================= -->
+    <!-- Key 4 (Bottom-Left) - Start 250ms -->
+    <target android:name="key_4">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="250" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="250" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 1 (Top-Left) - Start 280ms -->
+    <target android:name="key_1">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="280" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="280" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 5 (Bottom-Mid-Left) - Start 310ms + Tactile Keystroke -->
+    <target android:name="key_5">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="310" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="310" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+                <set android:ordering="sequentially">
+                    <objectAnimator android:startOffset="490" android:duration="55" android:propertyName="translateY" android:valueFrom="0" android:valueTo="2.5" />
+                    <objectAnimator android:duration="65" android:propertyName="translateY" android:valueFrom="2.5" android:valueTo="0" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 2 (Top-Center) - Start 340ms + Tactile Keystroke -->
+    <target android:name="key_2">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="340" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="340" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+                <set android:ordering="sequentially">
+                    <objectAnimator android:startOffset="530" android:duration="55" android:propertyName="translateY" android:valueFrom="0" android:valueTo="2.5" />
+                    <objectAnimator android:duration="65" android:propertyName="translateY" android:valueFrom="2.5" android:valueTo="0" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 6 (Bottom-Mid-Right) - Start 370ms -->
+    <target android:name="key_6">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="370" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="370" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 3 (Top-Right) - Start 400ms -->
+    <target android:name="key_3">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="400" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="400" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Key 7 (Bottom-Right) - Start 430ms + Tactile Keystroke -->
+    <target android:name="key_7">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator android:startOffset="430" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleX" android:valueFrom="0" android:valueTo="1" />
+                <objectAnimator android:startOffset="430" android:duration="180" android:interpolator="@android:interpolator/overshoot" android:propertyName="scaleY" android:valueFrom="0" android:valueTo="1" />
+                <set android:ordering="sequentially">
+                    <objectAnimator android:startOffset="580" android:duration="55" android:propertyName="translateY" android:valueFrom="0" android:valueTo="2.5" />
+                    <objectAnimator android:duration="65" android:propertyName="translateY" android:valueFrom="2.5" android:valueTo="0" />
+                </set>
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- ========================================================= -->
+    <!-- STAGE 3 ANIMATIONS: Swoosh Strike + Micro-Recoil & Glow   -->
+    <!-- ========================================================= -->
+    <target android:name="swoosh_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="together">
+                <objectAnimator
+                    android:startOffset="550"
+                    android:duration="100"
+                    android:propertyName="alpha"
+                    android:valueFrom="0"
+                    android:valueTo="1" />
+                <objectAnimator
+                    android:startOffset="550"
+                    android:duration="260"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="translateX"
+                    android:valueFrom="55"
+                    android:valueTo="0" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="swoosh_top">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:startOffset="550"
+                android:duration="260"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+
+    <target android:name="swoosh_bottom">
+        <aapt:attr name="android:animation">
+            <objectAnimator
+                android:startOffset="580"
+                android:duration="240"
+                android:interpolator="@android:interpolator/fast_out_slow_in"
+                android:propertyName="trimPathEnd"
+                android:valueFrom="0"
+                android:valueTo="1" />
+        </aapt:attr>
+    </target>
+
+    <!-- Micro-Recoil Tilt on Swoosh Lock-In -->
+    <target android:name="master_icon_group">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="760"
+                    android:duration="70"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="rotation"
+                    android:valueFrom="0"
+                    android:valueTo="-2.2" />
+                <objectAnimator
+                    android:duration="130"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="rotation"
+                    android:valueFrom="-2.2"
+                    android:valueTo="0" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <!-- Electric Blue Neon Pulse on Impact -->
+    <target android:name="neon_outer_glow">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="760"
+                    android:duration="80"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="0.22"
+                    android:valueTo="0.55" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="0.55"
+                    android:valueTo="0.28" />
+            </set>
+        </aapt:attr>
+    </target>
+
+    <target android:name="neon_mid_glow">
+        <aapt:attr name="android:animation">
+            <set android:ordering="sequentially">
+                <objectAnimator
+                    android:startOffset="760"
+                    android:duration="80"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="0.55"
+                    android:valueTo="0.95" />
+                <objectAnimator
+                    android:duration="120"
+                    android:propertyName="strokeAlpha"
+                    android:valueFrom="0.95"
+                    android:valueTo="0.65" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>
