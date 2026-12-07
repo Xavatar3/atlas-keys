@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Master Group -->
+    <group
+        android:name="master_icon_group"
+        android:pivotX="120"
+        android:pivotY="120">
+
+        <!-- Squircle Container -->
+        <group
+            android:name="container_group"
+            android:alpha="1"
+            android:pivotX="120"
+            android:pivotY="120"
+            android:scaleX="1.0"
+            android:scaleY="1.0">
+
+            <!-- Dark Navy Squircle Base -->
+            <path
+                android:fillColor="#0B1324"
+                android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z" />
+
+            <!-- Outer Neon Aura -->
+            <path
+                android:strokeAlpha="0.28"
+                android:strokeColor="#0080FF"
+                android:strokeWidth="12"
+                android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z" />
+
+            <!-- Mid Neon Glow -->
+            <path
+                android:strokeAlpha="0.65"
+                android:strokeColor="#00B8FF"
+                android:strokeWidth="5"
+                android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z" />
+
+            <!-- Core Electric Blue Neon Tube -->
+            <path
+                android:strokeColor="#00F0FF"
+                android:strokeWidth="2"
+                android:pathData="M 72,30 L 168,30 Q 210,30 210,72 L 210,168 Q 210,210 168,210 L 72,210 Q 30,210 30,168 L 30,72 Q 30,30 72,30 Z" />
+        </group>
+
+        <!-- Outer "A" Frame -->
+        <group android:name="frame_a_group">
+            <path
+                android:strokeAlpha="0.4"
+                android:strokeColor="#0095FF"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="18"
+                android:pathData="M 74,166 L 114,68 Q 120,56 126,68 L 166,166 L 74,166 Z" />
+
+            <path
+                android:strokeColor="#CCF9FF"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="10"
+                android:pathData="M 74,166 L 114,68 Q 120,56 126,68 L 166,166 L 74,166 Z" />
+        </group>
+
+        <!-- 7 Keyboard Keys (Final State: scale 1) -->
+        <group android:name="key_1" android:pivotX="102" android:pivotY="133" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 96,128 H 108 V 138 H 96 Z" />
+        </group>
+        <group android:name="key_2" android:pivotX="120" android:pivotY="133" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 114,128 H 126 V 138 H 114 Z" />
+        </group>
+        <group android:name="key_3" android:pivotX="138" android:pivotY="133" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 132,128 H 144 V 138 H 132 Z" />
+        </group>
+        <group android:name="key_4" android:pivotX="93" android:pivotY="148" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 87,143 H 99 V 153 H 87 Z" />
+        </group>
+        <group android:name="key_5" android:pivotX="111" android:pivotY="148" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 105,143 H 117 V 153 H 105 Z" />
+        </group>
+        <group android:name="key_6" android:pivotX="129" android:pivotY="148" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 123,143 H 135 V 153 H 123 Z" />
+        </group>
+        <group android:name="key_7" android:pivotX="147" android:pivotY="148" android:scaleX="1" android:scaleY="1">
+            <path android:fillColor="#00F0FF" android:pathData="M 141,143 H 153 V 153 H 141 Z" />
+        </group>
+
+        <!-- Swoosh (Final State: alpha 1, translated to 0) -->
+        <group
+            android:name="swoosh_group"
+            android:alpha="1"
+            android:translateX="0">
+            <!-- Dark Cutout Mask -->
+            <path
+                android:strokeColor="#0B1324"
+                android:strokeLineCap="round"
+                android:strokeWidth="12"
+                android:pathData="M 192,98 L 96,121" />
+
+            <!-- Upper Swoosh Core -->
+            <path
+                android:strokeColor="#00F0FF"
+                android:strokeLineCap="round"
+                android:strokeWidth="5.5"
+                android:pathData="M 192,98 L 96,121" />
+
+            <!-- Lower Swoosh Accent -->
+            <path
+                android:strokeColor="#38BDF8"
+                android:strokeLineCap="round"
+                android:strokeWidth="3.5"
+                android:pathData="M 192,108 L 138,121" />
+        </group>
+    </group>
+</vector>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme.Atlas: Overide the Base theme. -->
+    <style name="Theme.Atlas" parent="Theme.Material3.Dark.NoActionBar">
+        <!-- 1. Light/dark icons for the status bar. false = light icons. -->
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

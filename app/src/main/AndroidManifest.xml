@@ -13,7 +13,7 @@
       android:allowBackup="false">
 
     <!-- Main activity -->
-    <activity android:name=".app.App" android:theme="@style/Theme.Atlas" android:exported="true">
+    <activity android:name=".app.App" android:theme="@style/Theme.App.Starting" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>

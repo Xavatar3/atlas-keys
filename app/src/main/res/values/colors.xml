@@ -1,29 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <!-- Keyboard -->
-  <color name="kb_root">#161B22</color>
-  <color name="kb_ctrls_bg">#252B33</color>
-  <color name="kb_ctrls_bd">#404054</color>
-  <color name="kb_ctrls_icon">#FFFFFF</color>
-  <color name="kb_ctrls_ripple">#334DA3FF</color>
-  <color name="kb_ctrls_icon_pressed">#4DA3FF</color>
-  
-  <!-- Keys -->
-  <color name="key_bg">#252B33</color>
-  <color name="key_bd">#30363D</color>
-  <color name="key_txt">#E6EDF3</color>
-  
-  <!-- Special keys -->
-  <color name="key_bg_sp">#303846</color>
-  <color name="key_bd_sp">#3B82F6</color>
-  
-  <!-- Alternatives -->
-  <!--
-  <color name="key_bg">#23232D</color>
-  <color name="key_bd">#505064</color>
-  <color name="key_bg_sp">#303040</color>
-  <color name="key_bd_sp">#6A6A85</color>
-  <color name="key_bd_sp">#70708A</color>
-  <color name="kb_ctrls_bg">#23232D</color>
-  -->
+    <!-- App -->
+    <color name="splash_background">#060B14</color>
+    <color name="atlas_background">#252B33</color>
+    <color name="atlas_background_l">#DDDDDD</color>
+    
+    <!-- Keyboard -->
+    <color name="kb_root">#161B22</color>
+    <color name="kb_ctrls_bg">#252B33</color>
+    <color name="kb_ctrls_bd">#404054</color>
+    <color name="kb_ctrls_icon">#FFFFFF</color>
+    <color name="kb_ctrls_ripple">#334DA3FF</color>
+    <color name="kb_ctrls_icon_pressed">#4DA3FF</color>
+    
+    <!-- Keys -->
+    <color name="key_bg">#252B33</color>
+    <color name="key_bd">#30363D</color>
+    <color name="key_txt">#E6EDF3</color>
+    
+    <!-- Special keys -->
+    <color name="key_bg_sp">#303846</color>
+    <color name="key_bd_sp">#3B82F6</color>
+    
+    <!-- Alternatives -->
+    <!--
+    <color name="key_bg">#23232D</color>
+    <color name="key_bd">#505064</color>
+    <color name="key_bg_sp">#303040</color>
+    <color name="key_bd_sp">#6A6A85</color>
+    <color name="key_bd_sp">#70708A</color>
+    <color name="kb_ctrls_bg">#23232D</color>
+    -->
 </resources>
