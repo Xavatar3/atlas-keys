@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
+    <color name="splash_background">#060B14</color>
     <color name="atlas_background">#252B33</color>
     <color name="atlas_background_l">#DDDDDD</color>
     

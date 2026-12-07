@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/atlas_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_electric_blue</item>
-        <item name="postSplashScreenTheme">@style/Theme.Atlas</item>
-    </style>
-    <style name="Theme.Atlas" parent="Theme.Material3.DayNight.NoActionBar"></style>
-</resources>
