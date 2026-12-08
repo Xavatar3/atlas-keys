@@ -1,4 +1,4 @@
-package io.xavatarlabs.atlaskeys.app
+package io.xavatarlabs.atlaskeys
 
 // Android
 import android.os.Bundle 
@@ -18,12 +18,16 @@ import androidx.navigation.compose.rememberNavController
 import androidx.compose.runtime.* 
 import androidx.compose.ui.platform.LocalContext 
 
-// AtlasKeys
-import io.xavatarlabs.atlaskeys.app.theme.Theme 
-import io.xavatarlabs.atlaskeys.app.theme.AppTheme 
-
 // Other
 import kotlinx.serialization.Serializable 
+
+// AtlasKeys
+import io.xavatarlabs.atlaskeys.app.OnboardingFlow 
+import io.xavatarlabs.atlaskeys.app.HomeScreen 
+import io.xavatarlabs.atlaskeys.app.SplashScreen 
+import io.xavatarlabs.atlaskeys.app.rememberStatus 
+import io.xavatarlabs.atlaskeys.app.theme.Theme 
+import io.xavatarlabs.atlaskeys.app.theme.AppTheme 
 
 class App : ComponentActivity() {
     override fun onCreate(savedInstance: Bundle?) {
@@ -71,15 +75,6 @@ fun Main() {
     }
 
     AppTheme(theme) {
-        /*
-            NavHost(
-            navController = rememberNavController(),
-            startDestination = if (onboardingDone) Routes.Home else Routes.Onboarding
-        ) {
-            composable<Routes.Onboarding> { OnboardingFlow(onFinished = { finishOnboarding() }) }
-            composable<Routes.Home> { HomeScreen(...) }
-        }
-        */
         NavHost(navController = navController, startDestination = Splash) {
             composable<Home> {
                 HomeScreen(

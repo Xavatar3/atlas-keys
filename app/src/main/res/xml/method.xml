@@ -1,20 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <input-method
-	xmlns:android="http://schemas.android.com/apk/res/android"
-	android:settingsActivity="io.xavatarlabs.atlaskeys.Settings"
-	android:label="@string/app_name"
-	android:icon="@mipmap/ic_launcher">
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:label="@string/app_name"
+    android:icon="@mipmap/ic_launcher"
+    android:supportsSwitchingToNextInputMethod="true"
+    android:settingsActivity="io.xavatarlabs.atlaskeys.Settings">
 
-	<!-- Subtypes (Languages) -->
-	<subtype
-		android:label="@string/subtype_english"
-		android:imeSubtypeLocale="en_US"
-		android:icon="@mipmap/ic_launcher"
-		android:imeSubtypeMode="keyboard"/>
+    <!-- Subtypes (Languages) -->
+    <!--
+    <subtype
+        android:label="@string/subtype_english"
+        android:imeSubtypeLocale="en_US"
+        android:icon="@mipmap/ic_launcher"
+        android:imeSubtypeMode="keyboard"/>
 
-	<subtype
-		android:label="@string/subtype_luganda"
-		android:imeSubtypeLocale="lg_Ug"
-		android:icon="@mipmap/ic_launcher"
-		android:imeSubtypeMode="keyboard"/>
+    <subtype
+        android:label="@string/subtype_luganda"
+        android:imeSubtypeLocale="lg_Ug"
+        android:icon="@mipmap/ic_launcher"
+        android:imeSubtypeMode="keyboard"/>
+        -->
 </input-method>
