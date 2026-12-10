@@ -68,7 +68,7 @@ versioning {
 }
 
 dependencies {
-    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
     implementation("androidx.core:core-ktx:1.12.0")
     implementation("androidx.core:core-splashscreen:1.2.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
@@ -84,7 +84,7 @@ dependencies {
     implementation("androidx.navigation:navigation-compose:2.10.2")
 
     // Compose BOM
-    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
 
     // Core Compose UI
     implementation("androidx.compose.ui:ui")
