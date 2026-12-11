@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Splash: Hands off to Theme.Atlas. -->
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <!-- Deep dark navy background to maximize electric blue neon contrast -->
-        <item name="windowSplashScreenAnimatedIcon">@drawable/avd_splash_electric_blue</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/splash</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/splash_background</item>
@@ -12,17 +11,16 @@
     
     <!-- Theme.Atlas: The WINDOW SHELL only. -->
     <style name="Theme.Atlas" parent="Theme.Material3.Dark.NoActionBar">
-        <!-- 1. Window background BEFORE the first Compose frame. -->
         <item name="android:windowBackground">@color/splash_background</item>
 
-        <!-- 2. System bars baseline (pre-edge-to-edge). -->
+        <!-- 1. System bars baseline (pre-edge-to-edge). -->
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
 
-        <!-- 3. Light/dark icons for the status bar. false = light icons. -->
+        <!-- 2. Light/dark icons for the status bar. false = light icons. -->
         <item name="android:windowLightStatusBar">false</item>
 
-        <!-- 4. Let the window draw behind system bars (edge-to-edge baseline). -->
+        <!-- 3. Let the window draw behind system bars (edge-to-edge baseline). -->
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 </resources>

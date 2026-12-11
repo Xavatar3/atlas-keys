@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue 
 import androidx.compose.runtime.Composable 
 import androidx.compose.runtime.mutableStateOf 
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.material3.Text 
 import androidx.compose.foundation.background 
 import androidx.compose.foundation.background 
@@ -30,27 +31,31 @@ import io.xavatarlabs.atlaskeys.app.theme.Theme
 import io.xavatarlabs.atlaskeys.app.theme.AppTheme 
 
 
+val LocalSettings = staticCompositionLocalOf<Settings> {
+    error("Settings not provided — wrap in CompositionLocalProvider(LocalSettings provides ...)")
+}
+
 class Settings : ComponentActivity() {
     override fun onCreate(savedInstance: Bundle?) {
         super.onCreate(savedInstance)
-    // TODO:
-    // Replace placeholder activity with settings module.
-    // Settings should manage:
-    // - themes
-    // - languages
-    // - layouts
-    // - preferences
-		/* Placeholder Settings(No UI yet) */
-        setContent {
-            AppTheme(theme = Theme.ATLAS) {   // or read from prefs
-                SettingsPlaceholder()
-            }
-        }
+        startActivity(Intent(this, App::class.java).putExtra("destination", "settings"))
+        finish()
     }
 }
 
+
 @Composable
-private fun SettingsPlaceholder() {
+private fun SettingsScreen() {
+    val settings = LocalSettings.current
+    val scope = rememberCoroutineScope()
+    val theme by settings.theme.collectAsState(initial = Theme.ATLAS)
+    
+    ThemePicker(
+        current = theme,
+        onSelect = { selected ->
+            scope.launch { settings.setTheme(selected) }   // suspend call
+        }
+    )
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -67,40 +72,3 @@ private fun SettingsPlaceholder() {
 }
 
 
-
-class Settingst(private val prefs: SharedPreferences) {
-
-    // --- theme ---
-    private var _theme by mutableStateOf(
-        prefs.getString(KEY_THEME, null)
-            ?.let { name -> Theme.entries.find { it.name == name } }
-            ?: Theme.ATLAS
-    )
-
-    var theme: Theme
-        get() = _theme
-        set(value) {
-            _theme = value
-            prefs.edit().putString(KEY_THEME, value.name).apply()
-        }
-
-    // --- onboarding ---
-    var onboardingDone by mutableStateOf(prefs.getBoolean(KEY_ONBOARDING, false))
-        private set
-
-    fun completeOnboarding() {
-        onboardingDone = true
-        prefs.edit().putBoolean(KEY_ONBOARDING, true).apply()
-    }
-
-    // --- add more settings here, one var + one setter each ---
-    // var fontSize by mutableStateOf(...)
-    // var hapticsEnabled by mutableStateOf(...)
-    // var keyboardLayout by mutableStateOf(...)
-    // ...
-
-    private companion object {
-        const val KEY_THEME = "theme"
-        const val KEY_ONBOARDING = "onboarding_done"
-    }
-}
