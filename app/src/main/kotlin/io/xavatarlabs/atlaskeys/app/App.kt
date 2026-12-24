@@ -2,12 +2,10 @@ package io.xavatarlabs.atlaskeys
 
 // Android
 import android.os.Bundle 
-import android.content.Context 
-import android.graphics.drawable.ColorDrawable 
+import android.content.Intent 
 
 // Androidx
 import androidx.activity.ComponentActivity 
-import androidx.compose.ui.graphics.toArgb  
 import androidx.activity.compose.setContent 
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen 
 
@@ -19,26 +17,26 @@ import androidx.navigation.compose.rememberNavController
 // Compose
 import androidx.compose.runtime.* 
 import androidx.compose.ui.platform.LocalContext 
+import androidx.lifecycle.compose.collectAsStateWithLifecycle 
 
-// Other
+// Kotlinx
+import kotlinx.coroutines.launch 
 import kotlinx.serialization.Serializable 
 
 // AtlasKeys
 import io.xavatarlabs.atlaskeys.app.HomeScreen 
-import io.xavatarlabs.atlaskeys.app.theme.Theme 
 import io.xavatarlabs.atlaskeys.app.SplashScreen 
-import io.xavatarlabs.atlaskeys.app.theme.AppTheme 
-import io.xavatarlabs.atlaskeys.app.rememberStatus 
 import io.xavatarlabs.atlaskeys.app.OnboardingFlow 
-import io.xavatarlabs.atlaskeys.settings.Config
-import io.xavatarlabs.atlaskeys.settings.LocalSettings
-import io.xavatarlabs.atlaskeys.app.settings.settingsDataStore
+import io.xavatarlabs.atlaskeys.app.theme.AppTheme 
+import io.xavatarlabs.atlaskeys.app.theme.Theme 
+import io.xavatarlabs.atlaskeys.app.rememberStatus 
+import io.xavatarlabs.atlaskeys.data.KeyboardSettings 
+import io.xavatarlabs.atlaskeys.data.SettingsRepository 
 
-
-object Routes {
-    @Serializable object Home
-    @Serializable object Splash
-    @Serializable object Onboarding
+sealed interface Routes {
+    @Serializable data object Home : Routes
+    @Serializable data object Splash : Routes
+    @Serializable data object Onboarding : Routes
 }
 
 class App : ComponentActivity() {
@@ -46,6 +44,7 @@ class App : ComponentActivity() {
         const val DESTINATION = "destination"
         const val SETTINGS = "settings"
     }
+
     override fun onCreate(savedInstance: Bundle?) {
         val destination = intent?.getStringExtra(DESTINATION)
         installSplashScreen()
@@ -55,57 +54,67 @@ class App : ComponentActivity() {
 }
 
 @Composable
-fun Main(dest: Routes) {
-    val status = rememberStatus() 
+fun Main(dest: String?) {
+    val status = rememberStatus()
     val context = LocalContext.current
     val navigator = rememberNavController()
-    val config = remember { Config(context.dataStore) }
-    val theme by settings.theme.collectAsState(initial = Theme.ATLAS)
-    val onboarded by settings.onboardingDone.collectAsState(initial = false)
-    val destination: Any = when (dest) {
-        App.SETTINGS -> Routes.Home
-        else -> if (onboardingDone) Routes.Home else Routes.Splash
+
+    val repository = remember { SettingsRepository(context) }
+    val settings by repository.settings.collectAsStateWithLifecycle(
+        initialValue = KeyboardSettings()
+    )
+    val theme = runCatching { Theme.valueOf(settings.theme) }
+        .getOrDefault(Theme.ATLAS)
+
+    val startDestination: Routes = if (dest == App.SETTINGS) {
+        Routes.Home
+    } else if (settings.onboarded) {
+        Routes.Home
+    } else {
+        Routes.Splash
     }
 
-    CompositionLocalProvider(LocalSettings provides settings) {
-        AppTheme(theme) {
-            NavHost(navController = navigator, startDestination = destination) {
-                composable<Routes.Home> {
-                    HomeScreen(
-                        theme = theme,
-                        onThemeChange = { scope.launch { settings.setTheme(it) } },
-                        onReplayIntro = {
-                            navigator.navigate(Routes.Onboarding) {
-                                popUpTo<Routes.Home> { inclusive = true }
+    AppTheme(theme) {
+        NavHost(navController = navigator, startDestination = startDestination) {
+            composable<Routes.Home> {
+                val scope = rememberCoroutineScope()
+                HomeScreen(
+                    theme = theme,
+                    onThemeChange = { newTheme ->
+                        scope.launch { repository.setTheme(newTheme.name) }
+                    },
+                    onReplayIntro = {
+                        navigator.navigate(Routes.Onboarding) {
+                            popUpTo<Routes.Home> { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+
+            composable<Routes.Splash> {
+                SplashScreen(
+                    onFinished = {
+                        val next = Routes.Home
+                        navigator.navigate(next) {
+                            popUpTo<Routes.Splash> { inclusive = true }
+                        }
+                    }
+                )
+            }
+
+            composable<Routes.Onboarding> {
+                val scope = rememberCoroutineScope()
+                OnboardingFlow(
+                    onFinished = {
+                        scope.launch {
+                            navigator.navigate(Routes.Home) {
+                                popUpTo(0) { inclusive = true }
                                 launchSingleTop = true
                             }
                         }
-                    )
-                }
-                composable<Routes.Splash> {
-                    SplashScreen(
-                        onFinished = {
-                            val next = if (onboardingDone) Routes.Home else Routes.Onboarding
-                            navigator.navigate(next) {
-                                popUpTo(Splash) { inclusive = true }
-                            }
-                        }
-                    )
-                }
-                composable<Routes.Onboarding> {
-                    val scope = rememberCoroutineScope()
-                    OnboardingFlow(
-                        onFinished = {
-                            scope.launch {
-                                settings.completeOnboarding()
-                                navigator.navigate(Home) {
-                                    popUpTo(0) { inclusive = true }
-                                    launchSingleTop = true
-                                }
-                            }
-                        }
-                    )
-                }
+                    }
+                )
             }
         }
     }

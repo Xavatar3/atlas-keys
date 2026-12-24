@@ -2,7 +2,7 @@
 <resources>
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <!-- Deep dark navy background to maximize electric blue neon contrast -->
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/splash</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/icon</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenIconBackgroundColor">@color/splash_background</item>
