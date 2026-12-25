@@ -1,50 +1,43 @@
 package io.xavatarlabs.atlaskeys.app
 
 // Compose
-import androidx.compose.runtime.* 
-import androidx.compose.material3.* 
-import androidx.compose.material.icons.Icons 
-import androidx.compose.material.icons.filled.* 
+import androidx.compose.runtime.*
+import androidx.compose.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.*
 
 // Foundation
-import androidx.compose.foundation.layout.* 
-import androidx.compose.foundation.background 
-import androidx.compose.foundation.shape.CircleShape 
-import androidx.compose.foundation.shape.RoundedCornerShape 
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 // UI
-import androidx.compose.ui.unit.dp 
-import androidx.compose.ui.Modifier 
-import androidx.compose.ui.Alignment 
-import androidx.compose.ui.graphics.Color 
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 
 // AtlasKeys
-import io.xavatarlabs.atlaskeys.app.theme.Theme 
-import io.xavatarlabs.atlaskeys.keyboard.KeyboardStatus 
-import io.xavatarlabs.atlaskeys.settings.Settingsx as SettingsScreen
+import io.xavatarlabs.atlaskeys.app.theme.Theme
+import io.xavatarlabs.atlaskeys.keyboard.KeyboardStatus
 
 @Composable
-fun HomeScreen(theme: Theme, onThemeChange: (Theme) -> Unit, onReplayIntro: () -> Unit) {
+fun HomeScreen(
+    theme: Theme,
+    onThemeChange: (Theme) -> Unit,
+    onReplayIntro: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val status = rememberStatus()
-    var showSettings by remember { mutableStateOf(false) }
 
     Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         HomeStatusCard(status = status, modifier = Modifier.align(Alignment.Center))
         DotMenuButton(
             theme = theme,
             onThemeChange = onThemeChange,
-            onSettings = { showSettings = true },
+            onSettings = onOpenSettings,
             onReplayIntro = onReplayIntro,
             modifier = Modifier.align(Alignment.TopEnd)
         )
-        if (showSettings) {
-            Box(modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f))) {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.surface
-                ) { SettingsScreen(onClose = { showSettings = false }) }
-            }
-        }
     }
 }
 
@@ -81,7 +74,9 @@ private fun DotMenuButton(
     var themeMenuExpanded by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.padding(16.dp)) {
-        IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(48.dp)
+        IconButton(
+            onClick = { menuExpanded = true },
+            modifier = Modifier.size(48.dp)
         ) {
             Icon(
                 contentDescription = "Menu",
@@ -104,7 +99,10 @@ private fun DotMenuButton(
             DropdownMenuItem(
                 text = { Text("Theme: ${theme.label}") },
                 leadingIcon = { Icon(Icons.Default.Palette, contentDescription = null) },
-                onClick = { themeMenuExpanded = true }
+                onClick = {
+                    menuExpanded = false
+                    themeMenuExpanded = true
+                }
             )
             DropdownMenuItem(
                 text = { Text("Replay intro") },
@@ -114,13 +112,12 @@ private fun DotMenuButton(
         }
 
         DropdownMenu(expanded = themeMenuExpanded, onDismissRequest = { themeMenuExpanded = false }) {
-            Theme.entries.forEach { theme ->
+            Theme.entries.forEach { entry ->
                 DropdownMenuItem(
-                    text = { Text(theme.label) },
+                    text = { Text(entry.label) },
                     onClick = {
-                        onThemeChange(theme)
+                        onThemeChange(entry)
                         themeMenuExpanded = false
-                        menuExpanded = false
                     }
                 )
             }

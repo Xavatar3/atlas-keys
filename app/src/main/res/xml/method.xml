@@ -4,8 +4,7 @@
     android:label="@string/app_name"
     android:icon="@mipmap/ic_launcher"
     android:supportsSwitchingToNextInputMethod="true"
-    android:settingsActivity="io.xavatarlabs.atlaskeys.Settings">
-
+    android:settingsActivity="io.xavatarlabs.atlaskeys.settings.SettingsActivity">
     <!-- Subtypes (Languages) -->
     <subtype
         android:label="@string/subtype_english"
